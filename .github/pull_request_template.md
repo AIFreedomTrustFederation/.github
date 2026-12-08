@@ -14,6 +14,9 @@ Describe what changed and why.
 
 - [ ] I ran the documented checks or explained why they do not apply.
 - [ ] I reviewed public-facing copy for unsupported claims.
+- [ ] No production path manufactures authentication, cryptographic verification, payment, storage, provider or other operational success.
+- [ ] Unavailable dependencies fail closed and test-only fixtures cannot satisfy live acceptance.
+- [ ] I recorded actual provider/runtime evidence or explicitly identified the missing evidence (REAL-IMPLEMENTATION-01).
 - [ ] I updated docs when structure, behavior, commands, or deployment changed.
 
 ## Risk

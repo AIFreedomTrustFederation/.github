@@ -24,5 +24,17 @@ class PrimeDirectiveGateTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("BLOCKED", result.stderr)
 
+    def test_missing_truthfulness_policy_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "scripts").mkdir()
+            copy = root / "scripts" / "check_prime_directive.py"
+            copy.write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
+            (root / "FEDERATION-PRIME-DIRECTIVE.md").write_text(
+                (ROOT / "FEDERATION-PRIME-DIRECTIVE.md").read_text(encoding="utf-8"), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(copy)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing real implementation doctrine", result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

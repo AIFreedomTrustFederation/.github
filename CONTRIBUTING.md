@@ -36,3 +36,7 @@ The [Federation Prime Directive](FEDERATION-PRIME-DIRECTIVE.md) prioritizes perp
 
 Prefer direct default-branch commits for low-risk, reversible changes when allowed by repository rules. Where PRs are required, promote only after exact-head required checks, reviews, mergeability, and preservation gates pass; eligible low-risk PRs may auto-merge. Merge is not authorization to deploy, restart, or destructively change production. High-impact changes require approved recovery planning. The existing AIFT Federation Automation GitHub App remains the preferred automation identity.
 
+
+## Real implementation and truthful release evidence
+
+Follow [REAL-IMPLEMENTATION-01](docs/manual/source/man7/truthfulness.md). Replace fake runtime behavior or explicitly disable it until the genuine capability is accepted. Keep verification fixtures out of production paths. Preserve data and independent review requirements.
