@@ -4,12 +4,14 @@ on:
     branches: [main]
     paths:
       - 'FEDERATION-PRIME-DIRECTIVE.md'
+      - 'docs/manual/source/man7/truthfulness.md'
       - 'scripts/check_prime_directive.py'
       - 'tests/test_prime_directive.py'
       - '.github/workflows/prime-directive-check.yml'
   pull_request:
     paths:
       - 'FEDERATION-PRIME-DIRECTIVE.md'
+      - 'docs/manual/source/man7/truthfulness.md'
       - 'scripts/check_prime_directive.py'
       - 'tests/test_prime_directive.py'
       - '.github/workflows/prime-directive-check.yml'
