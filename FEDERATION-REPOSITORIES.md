@@ -65,3 +65,34 @@ The Living Spectrum, Green Zone, Eternal Breath, awakening of imagination, parad
 Repository application (proposed): Coordinate version-pinned inheritance through existing repository standards and the ownership catalog; the doctrine repository remains authoritative for theology, AIFT-OS for operational receipts, Genesis for schemas and existing domain owners for mathematical kernels. Keep original, incubating and upstream-derived classifications. Preserve AIFT-Sovereign-Server-Archive snapshot branches unchanged; apply this reference to future evidence through the owning infrastructure documentation.
 
 Before implementation, inspect existing contracts and reuse their owners; distinguish proposed, adopted, implemented, verified and operational states. Do not create duplicate engines, fake operational evidence, or bypass independent acceptance or protected integration. Reconcile references to the reviewed canonical version before adoption.
+
+## V43 human-approval reconciliation (documentation only)
+
+Status: 2026-12-08 reconciliation against ledger #82 and live PR head 4cf077701ed1a8ae863c0cd12f3b070bbb7364cd. Documentation only: this adds the classification below and changes no code, behavior, permissions, rulesets, required checks, release hold, consent, privacy, attribution, licensing or opt-out. The PR stays a draft and is not merged. No production activation or independent acceptance is claimed.
+
+### Findings (policy instances)
+
+| File:lines | Gate / finding | Class | Disposition |
+|---|---|---|---|
+| `AGENTS.md:16-21` | Human Approval Required: changing a repository's authority/lifecycle status, removing it from the catalog, changing organization-wide doctrine/governance/security/financial/health/legal claims, or publishing claims another repo has not established. | A2 | Retained. Catalog authority and org-wide claim changes are sensitive governance/claims work; actual doctrine change is A3. |
+| `AGENTS.md:40` | PR promotion only after exact-head checks, reviews, mergeability and preservation gates; eligible low-risk PRs may auto-merge; merge is not deploy authorization. | A0/A1 | Retained. This is routine engineering verification plus a scoped low-risk auto-merge rule, not a blanket approval gate. |
+| `README.md:85` | Same development-stage policy: PR promotion and merge are not production deployment authorization. | A0/A1 | Retained. Clarifies that merging does not authorize production or destructive change. |
+| `CODE_OF_CONDUCT.md:3` | Federation built around human dignity, consent, practical repair and accountable stewardship. | A0 | Retained. Policy statement, not an approval gate. |
+| `CONTRIBUTING.md:8` | Respect human governance, consent and user agency. | A0 | Retained. Preserves consent/agency; no blanket engineering approval. |
+
+Class key: A0 routine engineering, automated verification sufficient; A1 routine engineering with review/tests but no substantive human authorization; A2 sensitive, requiring explicit standing authorization, independent verification and predefined limits; A3 sovereign, covering constitutional change, new financial authority, expanded agent privileges, private-information disclosure without consent, destructive canonical operations and binding legal commitments.
+
+### Scope
+
+10 files with approval-language hits; 5 policy/consistency instances classified. Human-approval mentions outside the policy files are prose, creative, UI or data-schema notes, not approval gates. The full machine-readable inventory (506 lines / 306 files) is in the V43 scratch ledger; this section records the policy instances that govern the repository.
+
+### Preserved
+
+- No credentials, private URLs, personal data or unpublished operational details in public catalog content.
+- Existing catalog authority vocabulary, upstream declarations and attribution remain unchanged.
+- No opt-out or release hold exists in this repository; none was added or removed.
+
+### Non-claims
+
+- No merge, no deploy, no production change, no ruleset or required-check change, and no independent acceptance.
+- This commit is documentation-only; it does not enact runtime policy, grant authority or publish/deploy anything.
