@@ -83,6 +83,44 @@ class CatalogIdentityTests(unittest.TestCase):
         result = self.validate([".github", "www.aifreedomtrust.com", "c-848263", "aift_runtime"])
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def ownership_fixture(self):
+        payload = catalog(["AIFT-OS", "AIFT-Forge"])
+        payload["rules"] = {"one_owner_per_capability": True}
+        payload["capability_owners"] = [{
+            "capability": "federation.automation_queue", "owner": "AIFT-OS",
+            "source_sha": "a" * 40, "source_path": "federation_automation/core.py",
+        }]
+        return payload
+
+    def test_scoped_owner_is_validated_in_existing_catalog(self):
+        result = self.validate_payload(json.dumps(self.ownership_fixture()))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_duplicate_and_noncanonical_owners_fail(self):
+        payload = self.ownership_fixture()
+        payload["capability_owners"].append(dict(payload["capability_owners"][0], owner="AIFT-Forge"))
+        result = self.validate_payload(json.dumps(payload))
+        self.assertIn("duplicate capability owner", result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        for authority in ("incubating", "conceptual", "supporting"):
+            payload = self.ownership_fixture()
+            payload["repositories"][0]["authority"] = authority
+            result = self.validate_payload(json.dumps(payload))
+            self.assertIn("existing canonical repository", result.stderr)
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_unpinned_ambiguous_or_executable_owner_fields_fail(self):
+        for change in ({"owner": "aift-os"}, {"owner": "unknown"}, {"source_sha": "main"},
+                       {"source_path": "../outside"}, {"source_path": "https://example.invalid"},
+                       {"capability": "verify"}, {"command": "arbitrary"}, {"executionAuthorized": True}):
+            with self.subTest(change=change):
+                payload = self.ownership_fixture()
+                payload["capability_owners"][0].update(change)
+                self.assertNotEqual(self.validate_payload(json.dumps(payload)).returncode, 0)
+        payload = self.ownership_fixture()
+        del payload["capability_owners"]
+        self.assertNotEqual(self.validate_payload(json.dumps(payload)).returncode, 0)
+
     def test_case_alias_rejected(self):
         result = self.validate(["AIFT-OS", "aift-os"])
         self.assertNotEqual(result.returncode, 0)

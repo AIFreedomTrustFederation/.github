@@ -55,3 +55,7 @@ Before creating or repurposing a repository:
 The catalog records the census date, revision, method, evidence location, and a repository evidence link for every record.
 
 The machine-readable source is [`federation.repositories.json`](federation.repositories.json).
+
+## Explicit machine-readable ownership scopes
+
+The existing catalog now carries `capability_owners`, a partial list of scoped implementation identifiers, each tied to exactly one repository already classified as canonical and a pinned source commit/path. The validator rejects duplicate identifiers, noncanonical owners, invalid paths, and unpinned evidence. Generic per-repository actions such as `verify` or `test` are not exclusive Federation-wide capabilities. The initial scopes cover the catalog, Automation App queue, dependency graph, Forge source verification, and VPS dashboard pipeline. This is an ownership boundary only: it grants no execution, deployment, trust, or merge authority and does not claim the source reference was live-verified by the offline validator. Unlisted capabilities remain unresolved; no repository's existing authority classification changes.
