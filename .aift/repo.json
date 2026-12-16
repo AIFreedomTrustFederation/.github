@@ -5,5 +5,71 @@
   "managedBy": "AIFT-OS",
   "dependencies": [],
   "capabilities": [],
-  "commandsPath": ".aift/commands"
+  "commandsPath": ".aift/commands",
+  "schema": "https://aifreedomtrust.org/schemas/aift.repo.schema.json",
+  "commands": {
+    "verify": "python3 -B -m unittest discover -s tests -p test_prime_directive.py && python3 -B scripts/check_prime_directive.py"
+  },
+  "module": {
+    "id": "federation:module:aift.org-config",
+    "kind": "organization-config",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.org.prime-directive"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        }
+      ]
+    },
+    "lifecycle": {
+      "verify": "python3 -B -m unittest discover -s tests -p test_prime_directive.py && python3 -B scripts/check_prime_directive.py"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "python3",
+          "version": ">=3.11"
+        }
+      ],
+      "network": "none",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Prime Directive checks are local."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
+  }
 }
