@@ -7,6 +7,38 @@
     "concepts_do_not_imply_implementation": true,
     "repository_truth_requires_local_evidence": true
   },
+  "capability_owners": [
+    {
+      "capability": "federation.repository_catalog",
+      "owner": ".github",
+      "source_sha": "399a5b6f888141bb847a1a622390529abccc9bc6",
+      "source_path": "scripts/validate_repository_catalog.py"
+    },
+    {
+      "capability": "federation.automation_queue",
+      "owner": "AIFT-OS",
+      "source_sha": "9404b94421bed0de080f5cb800fd4fe05e86124d",
+      "source_path": "federation_automation/core.py"
+    },
+    {
+      "capability": "federation.dependency_graph",
+      "owner": "AIFT-OS",
+      "source_sha": "9404b94421bed0de080f5cb800fd4fe05e86124d",
+      "source_path": "internal/graph/graph.go"
+    },
+    {
+      "capability": "forge.source_verification",
+      "owner": "AIFT-Forge",
+      "source_sha": "08c6312c7f25d0d9532b06411b210b42df6a149f",
+      "source_path": "scripts/run_forge_verification.py"
+    },
+    {
+      "capability": "vps.dashboard_pipeline",
+      "owner": "VPS",
+      "source_sha": "ebc2ff6654a8c9c662bb40aafb264bc622b12ff2",
+      "source_path": ".github/workflows/aift-auto-pipeline.yml"
+    }
+  ],
   "repositories": [
     {
       "name": ".github",

@@ -48,6 +48,41 @@ def require_text(record: dict[str, object], field: str, name: str) -> str:
     return value
 
 
+def validate_capability_owners(data: dict, authorities: dict[str, str]) -> None:
+    """Validate named implementation ownership, not operational readiness."""
+    rules = data.get("rules", {})
+    if not isinstance(rules, dict):
+        fail("rules must be an object")
+    if "capability_owners" not in data and rules.get("one_owner_per_capability") is not True:
+        return  # compatible with older catalog fixtures
+    records = data.get("capability_owners")
+    if rules.get("one_owner_per_capability") is not True or not isinstance(records, list) or not records:
+        fail("capability_owners requires a non-empty list and one_owner_per_capability")
+    seen = set()
+    for record in records:
+        if not isinstance(record, dict) or set(record) != {
+            "capability", "owner", "source_sha", "source_path"
+        }:
+            fail("capability owner record has unexpected fields")
+        capability = record["capability"]
+        if not isinstance(capability, str) or not re.fullmatch(
+                r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){1,5}", capability) or len(capability) > 120:
+            fail("invalid scoped capability identifier")
+        if capability in seen:
+            fail(f"duplicate capability owner: {capability}")
+        seen.add(capability)
+        owner = record["owner"]
+        if not isinstance(owner, str) or authorities.get(owner) != "canonical":
+            fail(f"{capability}: owner must match an existing canonical repository")
+        sha, path = record["source_sha"], record["source_path"]
+        if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+            fail(f"{capability}: source must be pinned to a full commit SHA")
+        if (not isinstance(path, str) or len(path) > 240 or
+                not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", path) or
+                any(part in (".", "..") for part in path.split("/"))):
+            fail(f"{capability}: invalid repository-relative source path")
+
+
 def validate() -> int:
     data = json.loads(
         CATALOG.read_text(encoding="utf-8"),
@@ -71,6 +106,7 @@ def validate() -> int:
 
     seen_names: set[str] = set()
     seen_evidence: set[str] = set()
+    authorities: dict[str, str] = {}
     upstream_count = 0
     for index, record in enumerate(repositories):
         if not isinstance(record, dict):
@@ -89,6 +125,7 @@ def validate() -> int:
         authority = require_text(record, "authority", name)
         if authority not in ALLOWED_AUTHORITIES:
             fail(f"{name}: unsupported authority {authority!r}")
+        authorities[name] = authority
 
         upstream = record.get("upstream")
         if authority == "upstream-derived":
@@ -113,6 +150,8 @@ def validate() -> int:
             if url in seen_evidence:
                 fail(f"duplicate evidence URL: {url}")
             seen_evidence.add(url)
+
+    validate_capability_owners(data, authorities)
 
     census = data.get("census")
     if not isinstance(census, dict) or census.get("organization") != "AIFreedomTrustFederation":
